@@ -1,6 +1,12 @@
 import pygame,sys,random
 from pygame.math import Vector2
 
+
+def game_over():
+    pygame.quit()
+    sys.exit()
+
+
 class MAIN:
     def __init__(self):
         self.snake=SNAKE()
@@ -9,20 +15,26 @@ class MAIN:
         self.snake.move_snake()
         self.snake.change_direction(key)
         self.check_collision()
+        self.check_fail()
     def draw_elements(self):
         self.fruit.draw_fruit()
         self.snake.draw_snake()
     def check_collision(self):
         if self.fruit.pos == self.snake.body[0]:
-            print("snack")
             self.fruit.randomize()
             self.snake.add_block()
-
+    def check_fail(self):
+        if (not (0<= self.snake.body[0].x<cell_number) or
+                not (0<= self.snake.body[0].y<cell_number)):
+            game_over()
+        for block in self.snake.body[1:]:
+            if block==self.snake.body[0]:
+                game_over()
 
 
 class SNAKE:
     def __init__(self):
-        self.body=[Vector2(5,10),Vector2(6,10),Vector2(7,10)]
+        self.body=[Vector2(5,10),Vector2(4,10),Vector2(3,10)]
         self.direction=Vector2(1,0)
         self.new_block=False
     def draw_snake(self):
@@ -87,5 +99,4 @@ while running:
     main_game.draw_elements()
     pygame.display.flip()
 
-pygame.quit()
-sys.exit()
+game_over()
